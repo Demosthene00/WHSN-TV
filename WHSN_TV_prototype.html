@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<title>WHSN TV</title>
+<style>
+:root{--bg:#09090d;--panel:#15151d;--muted:#a5a5b2;--red:#e50924;--white:#f7f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:82px}
+header{padding:20px 18px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#09090df2;backdrop-filter:blur(14px);z-index:5}
+.brand{font-weight:900;font-size:23px;letter-spacing:1px}.brand span{color:var(--red)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}
+.badge{border:1px solid #343440;border-radius:20px;padding:7px 10px;color:#ddd;font-size:11px}
+main{padding:0 16px}.hero{min-height:230px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#08080bf5 0%,#08080b55 65%),radial-gradient(circle at 75% 20%,#a91b2b 0,#50111d 28%,#17121b 65%,#101018 100%);overflow:hidden;position:relative}
+.hero:after{content:"W";position:absolute;right:12px;top:-36px;font-size:240px;font-weight:900;color:#ffffff0a}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#ff7888;font-weight:800}.hero h1{font-size:30px;margin:8px 0 6px;max-width:270px;line-height:1.05}.hero p{font-size:13px;color:#d0cdd5;max-width:260px;line-height:1.45;margin:0 0 15px}
+button{border:0;cursor:pointer;font:inherit}.primary{background:var(--red);color:white;padding:11px 17px;border-radius:10px;font-weight:750;align-self:flex-start}.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}.section-head h2{font-size:18px;margin:0}.section-head small{color:var(--muted)}
+.pills{display:flex;gap:8px;overflow:auto;padding:2px 0 5px}.pill{background:#1a1a23;color:#ddd;border:1px solid #30303a;padding:8px 13px;border-radius:20px;white-space:nowrap;font-size:12px}.pill.active{background:#42131d;border-color:#a9273a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid #24242e}.poster{height:145px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;letter-spacing:2px;background:linear-gradient(135deg,#3b1721,#15151f 70%);color:#ffffff22}.poster.p2{background:linear-gradient(135deg,#172b3d,#17151f)}.poster.p3{background:linear-gradient(135deg,#423016,#18151b)}.poster.p4{background:linear-gradient(135deg,#253b2e,#17151f)}.card-info{padding:10px}.card-title{font-weight:750;font-size:14px}.meta{font-size:11px;color:var(--muted);margin-top:4px}.card-actions{display:flex;gap:7px;margin-top:10px}.mini{font-size:11px;padding:7px 9px;border-radius:8px;background:#292933;color:#fff}.mini.red{background:#681523}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101016f5;border-top:1px solid #292933;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(14px)}nav button{background:none;color:#92929e;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}nav button b{font-size:19px;font-weight:500}nav button.active{color:#ff5368}
+.view{display:none}.view.active{display:block}.search{width:100%;background:#191922;border:1px solid #33333e;border-radius:12px;padding:13px;color:white;font-size:15px;outline:none;margin:8px 0 15px}
+.panel{background:var(--panel);border:1px solid #292933;border-radius:16px;padding:16px;margin:14px 0}.panel h3{margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.filebtn{display:inline-block;background:#292933;color:white;padding:11px 13px;border-radius:10px;font-size:13px;margin-top:8px}.empty{padding:28px 12px;text-align:center;color:var(--muted);background:#14141c;border-radius:14px;font-size:13px}
+video{width:100%;border-radius:12px;background:#000;margin-top:10px}.hidden{display:none!important}
+footer{text-align:center;color:#686875;font-size:10px;padding:25px 10px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">WHSN <span>TV</span></div><div class="tag">YOUR PERSONAL CINEMA</div></div><div class="badge">● SANS PUBLICITÉ</div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">BIENVENUE SUR</div><h1>Ton cinéma,<br>à ton rythme.</h1><p>Films et séries dans une interface pensée pour ton iPhone.</p><button class="primary" onclick="show('library')">Explorer la bibliothèque</button></div>
+<div class="section-head"><h2>À découvrir</h2><small>Démo</small></div>
+<div class="grid" id="featured">
+<div class="card"><div class="poster">CINÉ</div><div class="card-info"><div class="card-title">La bibliothèque commence ici</div><div class="meta">Ajoute des vidéos que tu as le droit de regarder</div></div></div>
+<div class="card"><div class="poster p2">SÉRIES</div><div class="card-info"><div class="card-title">Tes séries préférées</div><div class="meta">Classe-les dans ta collection</div></div></div>
+</div>
+<div class="panel"><h3>Un catalogue autorisé</h3><div class="muted">Les films commerciaux ne peuvent être intégrés qu'avec l'autorisation du détenteur des droits ou via un fournisseur qui permet leur lecture. Cette première maquette sert à préparer ton espace personnel.</div></div>
+</section>
+<section id="library" class="view">
+<div class="section-head"><h2>Bibliothèque</h2><small id="count">0 vidéo</small></div>
+<input class="search" id="search" placeholder="Rechercher dans ta bibliothèque…" oninput="render()">
+<div class="pills"><button class="pill active" onclick="filterType('Tous',this)">Tout</button><button class="pill" onclick="filterType('Film',this)">Films</button><button class="pill" onclick="filterType('Série',this)">Séries</button></div>
+<div class="panel"><h3>Importer une vidéo</h3><div class="muted">Pour tester la lecture hors connexion, sélectionne une vidéo enregistrée dans l'app Fichiers. Utilise uniquement des vidéos que tu possèdes ou que tu es autorisé à télécharger.</div><label class="filebtn">＋ Choisir une vidéo<input id="picker" type="file" accept="video/*" hidden></label><select id="kind" style="background:#292933;color:white;border:0;border-radius:8px;padding:9px;margin-left:5px"><option>Film</option><option>Série</option></select></div>
+<div class="grid" id="items"></div><div id="none" class="empty">Ta bibliothèque est vide pour le moment.</div>
+</section>
+<section id="downloads" class="view">
+<div class="section-head"><h2>Hors connexion</h2></div>
+<div class="panel"><h3>Lecture hors connexion</h3><p class="muted">Les vidéos importées sont conservées dans le stockage de ce navigateur sur cet appareil. Garde suffisamment d'espace libre. Ne supprime pas les données du site si tu veux conserver ta bibliothèque.</p></div>
+<div id="offlineList" class="empty">Aucune vidéo enregistrée.</div>
+</section>
+<section id="player" class="view">
+<div class="section-head"><h2 id="playingTitle">Lecteur</h2><small>WHSN TV</small></div>
+<div class="panel"><video id="video" controls playsinline></video><p class="muted" id="playerNote">Lecture de ta vidéo.</p><button class="mini" onclick="show('library')">← Retour à la bibliothèque</button></div>
+</section>
+<section id="profile" class="view">
+<div class="section-head"><h2>Mon espace</h2></div>
+<div class="panel"><h3>WHSN TV</h3><p class="muted">Version prototype · iPhone</p><p class="muted">Design noir, rouge et blanc · sans publicité · usage personnel.</p></div>
+<div class="panel"><h3>À savoir</h3><p class="muted">Cette maquette ne contient pas encore de catalogue automatique de films. Pour cela, il faudra connecter un service qui autorise explicitement l'intégration de son catalogue et la lecture ou le téléchargement sur iPhone.</p></div>
+</section>
+</main>
+<nav>
+<button class="active" data-view="home" onclick="show('home',this)"><b>⌂</b>Accueil</button>
+<button data-view="library" onclick="show('library',this)"><b>▣</b>Bibliothèque</button>
+<button data-view="downloads" onclick="show('downloads',this)"><b>↓</b>Hors ligne</button>
+<button data-view="profile" onclick="show('profile',this)"><b>●</b>Mon espace</button>
+</nav>
+<script>
+let db, entries=[], activeFilter='Tous', currentUrl=null;
+const request=indexedDB.open('WHSNTV_DB',1);
+request.onupgradeneeded=e=>{e.target.result.createObjectStore('videos',{keyPath:'id',autoIncrement:true})};
+request.onsuccess=e=>{db=e.target.result;load()};
+function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=document.querySelector('nav button[data-view="'+id+'"]');if(b)b.classList.add('active')}if(id==='downloads')renderDownloads()}
+function load(){let tx=db.transaction('videos','readonly'),r=tx.objectStore('videos').getAll();r.onsuccess=()=>{entries=r.result||[];render();renderDownloads()}}
+document.getElementById('picker').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('video/')){alert('Choisis un fichier vidéo.');return}let title=f.name.replace(/\.[^.]+$/,'');let tx=db.transaction('videos','readwrite');tx.objectStore('videos').add({title,kind:document.getElementById('kind').value,type:f.type,blob:f,size:f.size,added:Date.now()});tx.oncomplete=()=>{load();show('library');e.target.value=''}});
+function render(){let q=(document.getElementById('search')?.value||'').toLowerCase();let list=entries.filter(x=>(activeFilter==='Tous'||x.kind===activeFilter)&&x.title.toLowerCase().includes(q));document.getElementById('count').textContent=entries.length+' vidéo(s)';document.getElementById('none').classList.toggle('hidden',list.length>0);document.getElementById('items').innerHTML=list.map(x=>`<div class="card"><div class="poster ${x.kind==='Série'?'p2':''}">${x.kind==='Série'?'SÉRIE':'FILM'}</div><div class="card-info"><div class="card-title">${escapeHtml(x.title)}</div><div class="meta">${x.kind} · ${formatSize(x.size)}</div><div class="card-actions"><button class="mini red" onclick="play(${x.id})">▶ Lire</button><button class="mini" onclick="removeVideo(${x.id})">Supprimer</button></div></div></div>`).join('')}
+function filterType(t,b){activeFilter=t;document.querySelectorAll('.pills .pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function play(id){let x=entries.find(v=>v.id===id);if(!x)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(x.blob);document.getElementById('playingTitle').textContent=x.title;let v=document.getElementById('video');v.src=currentUrl;document.getElementById('playerNote').textContent='Vidéo enregistrée sur cet appareil : lecture possible hors connexion.';show('player');v.play().catch(()=>{})}
+function removeVideo(id){if(!confirm('Supprimer cette vidéo de WHSN TV ?'))return;let tx=db.transaction('videos','readwrite');tx.objectStore('videos').delete(id);tx.oncomplete=load}
+function renderDownloads(){let el=document.getElementById('offlineList');if(!entries.length){el.className='empty';el.textContent='Aucune vidéo enregistrée.';return}el.className='';el.innerHTML=entries.map(x=>`<div class="panel" style="display:flex;justify-content:space-between;align-items:center"><div><b>${escapeHtml(x.title)}</b><div class="meta">${x.kind} · ${formatSize(x.size)}</div></div><button class="mini red" onclick="play(${x.id})">▶ Lire</button></div>`).join('')}
+function formatSize(n){return n<1048576?(n/1024).toFixed(0)+' Ko':(n/1048576).toFixed(1)+' Mo'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
